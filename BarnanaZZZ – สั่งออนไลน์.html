@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BarnanaZZZ – สั่งออนไลน์</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff8e1;--card:#fff;--tx:#3b2418;--mut:#8a7360;--ac:#5a3320;--acx:#ffd60a;--bd:#f0e2b6;--ok:#2e9e5b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1510;--card:#2a1f17;--tx:#f6ecdc;--mut:#b5a28c;--ac:#ffd60a;--acx:#3b2418;--bd:#40322a;--ok:#4cc982;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1510;--card:#2a1f17;--tx:#f6ecdc;--mut:#b5a28c;--ac:#ffd60a;--acx:#3b2418;--bd:#40322a;--ok:#4cc982;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0 auto;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;max-width:560px;padding:14px 14px 110px}
+h1{font-size:22px;margin:6px 0 0}h2{font-size:17px;margin:16px 0 8px}.mut{color:var(--mut);font-size:13px}.c{text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top a{font-size:13px;color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:4px 12px;text-decoration:none}
+.steps{display:flex;gap:6px;margin:12px 0}.steps div{flex:1;height:5px;border-radius:3px;background:var(--bd)}.steps .on{background:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.card.b{display:block}.em{font-size:30px}.i{flex:1}.i b{display:block}
+.tag{background:#e53935;color:#fff;border-radius:6px;font-size:11px;padding:1px 6px;margin-left:4px}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:18px}
+.qty .p{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+input,textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;margin:4px 0 10px}
+label{font-size:13px;color:var(--mut)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.bar div{max-width:560px;margin:auto;display:flex;gap:10px}
+.btn{flex:1;padding:13px;border:0;border-radius:12px;background:var(--ac);color:var(--acx);font:600 16px inherit;font-family:inherit}
+.btn.g{background:var(--bg);color:var(--tx);border:1px solid var(--bd);flex:0 0 auto;padding:13px 18px}.btn:disabled{opacity:.4}
+.btn.s{flex:0 0 auto;padding:6px 12px;font-size:13px;border-radius:8px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:4px 0}
+.opt{padding:12px;border:2px solid var(--bd);border-radius:12px;margin-bottom:8px;background:var(--card)}.opt.on{border-color:var(--ac)}
+.qr{display:block;margin:10px auto;border-radius:10px;background:#fff;padding:8px}
+.big{font-size:54px;font-weight:700;color:var(--ac);text-align:center}
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--ac);color:var(--acx);font-size:13px}
+.prog{height:10px;border-radius:5px;background:var(--bd);overflow:hidden;margin:12px 0}.prog i{display:block;height:100%;background:var(--ac);transition:width .6s}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.kpi div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.kpi b{display:block;font-size:20px}.pos{color:var(--ok)}.neg{color:#e53935}
+.chart{display:flex;align-items:flex-end;gap:6px;height:110px;margin:8px 0}.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10px}
+.chart i{display:block;width:100%;background:var(--ac);border-radius:4px 4px 0 0;min-height:2px}
+.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;text-align:right;border-bottom:1px solid var(--bd)}td:first-child,th:first-child{text-align:left}
+.seg{display:flex;gap:6px;margin:8px 0}.seg button{flex:1;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}.seg .on{background:var(--ac);color:var(--acx)}
+.warn{background:#fff3cd;color:#5c4400;border-radius:10px;padding:10px;font-size:13px;margin:10px 0}
+</style></head><body>
+<div class="top"><div><h1>🍌 BarnanaZZZ</h1><div class="mut">Banana Pops &amp; Desserts</div></div><a id="lnk" href="#dashboard" style="display:none">ผู้ขาย</a></div>
+<div id="warn"></div><main id="app"></main><div class="bar"><div id="bar"></div></div>
+<script>
+const DEF=[{id:"croffle",n:"Croffle Barnana",e:"🥐",p:79,tag:1},{id:"rainbow",n:"Barnana สปริงเคิลสายรุ้ง",e:"🌈",p:49},{id:"coconut",n:"Barnana มะพร้าว",e:"🥥",p:49},{id:"lotus",n:"Barnana Lotus Biscoff",e:"🍪",p:59},{id:"oreo",n:"Barnana Oreo",e:"🖤",p:59}];
+const DEFC={croffle:30,rainbow:18,coconut:19,lotus:25,oreo:24};
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>"฿"+Math.round(n).toLocaleString("th-TH"),today=()=>new Date().toLocaleDateString("sv-SE");
+let db,user,isAdmin=false,M=DEF,MIN=4,C=DEFC,board=[],orders=[],exps=[],range="today";
+let S={step:0,cart:{},name:"",phone:"",note:"",pay:"promptpay"},myId=null;
+try{myId=localStorage.getItem("bz_my")||null}catch(e){}
+const view=()=>location.hash==="#seller"?(isAdmin?"dash":"denied"):"shop";
+function render(){const v=view();$("bar").parentElement.style.display=v==="dash"?"none":"";v==="dash"?dash():v==="denied"?denied():shop()}
+function denied(){$("app").innerHTML='<div class="card b c" style="margin-top:30px"><div class="em">🔒</div><b>หน้านี้สำหรับผู้ขายเท่านั้น</b><div class="mut">กรุณาเปิดลิงก์ผ่านบัญชีเจ้าของร้านใน Claude</div></div>';$("bar").innerHTML=""}
+window.addEventListener("hashchange",render);
+
+(async()=>{
+  user=await claude.use("user");db=await claude.use("db");
+  isAdmin=!!(user&&user.canEdit());
+  if(!db){$("warn").innerHTML='<div class="warn">ยังเชื่อมต่อฐานข้อมูลไม่ได้ กรุณาเปิดลิงก์นี้ใหม่ในแอป Claude</div>';render();return}
+  const err=e=>console.error(e);
+  db.collection("menu").doc("main").onSnapshot(s=>{if(s.exists){const d=s.data();M=d.items||DEF;MIN=d.minPerQ||4}rerender()},err);
+  db.collection("board").where("date","==",today()).onSnapshot(s=>{board=s.docs.map(d=>d.data());bl=1;rerender()},err);
+  if(isAdmin){
+    db.collection("costs").doc("main").onSnapshot(s=>{if(s.exists)C={...DEFC,...s.data()};rerender()},err);
+    db.collection("orders").onSnapshot(s=>{orders=s.docs.map(d=>d.data());rerender()},err);
+    db.collection("expenses").onSnapshot(s=>{exps=s.docs.map(d=>({...d.data(),id:d.id}));rerender()},err);
+  }
+  render();
+})();
+let lastFocus=null,bl=0,editing=null,delAsk=null;
+window.alert=m=>{const t=document.createElement("div");t.textContent=m;t.style.cssText="position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#333;color:#fff;padding:10px 16px;border-radius:10px;z-index:99;font-size:14px;max-width:90%";document.body.appendChild(t);setTimeout(()=>t.remove(),3000)};
+function rerender(){if(editing&&view()==="dash")return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return; if(view()==="dash"||S.step===3||!lastFocus)render()}
+
+/* ---------- ลูกค้า ---------- */
+const total=()=>M.reduce((t,m)=>t+(S.cart[m.id]||0)*m.p,0),count=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
+function shop(){
+  if(myId&&S.step!==3&&board.find(b=>b.id===myId)&&S.step===0&&!S.started){S.step=3}
+  $("steps")&&0;
+  const st=[0,1,2,3].map(i=>`<div class="${i<=S.step?"on":""}"></div>`).join("");
+  let h=`<div class="steps">${st}</div>`,b="";
+  if(S.step===0){
+    h+="<h2>1. เลือกเมนู</h2>"+M.map(m=>`<div class="card"><span class="em">${m.e}</span><div class="i"><b>${esc(m.n)}${m.tag?'<span class="tag">NEW</span>':""}</b><span class="mut">${fmt(m.p)}</span></div><div class="qty"><button onclick="chg('${m.id}',-1)">−</button><span id="q${m.id}">${S.cart[m.id]||0}</span><button class="p" onclick="chg('${m.id}',1)">+</button></div></div>`).join("");
+    b=`<button class="btn" id="next" ${count()?"":"disabled"} onclick="go(1)">ถัดไป • <span id="tot">${fmt(total())}</span></button>`;
+  }else if(S.step===1){
+    h+=`<h2>2. กรอกข้อมูล</h2><label>ชื่อ</label><input id="name" value="${esc(S.name)}"><label>เบอร์โทร</label><input id="phone" value="${esc(S.phone)}" inputmode="numeric" maxlength="10"><label>หมายเหตุ (ไม่บังคับ)</label><textarea id="note" rows="2">${esc(S.note)}</textarea>`;
+    b=`<button class="btn g" onclick="go(0)">กลับ</button><button class="btn" onclick="toPay()">ถัดไป</button>`;
+  }else if(S.step===2){
+    const ln=M.filter(m=>S.cart[m.id]).map(m=>`<div class="row"><span>${esc(m.n)} × ${S.cart[m.id]}</span><span>${fmt(m.p*S.cart[m.id])}</span></div>`).join("");
+    h+=`<h2>3. ชำระเงิน</h2><div class="card b">${ln}<div class="row" style="border-top:1px solid var(--bd)"><b>รวม</b><b>${fmt(total())}</b></div></div>
+    <div class="opt ${S.pay==="promptpay"?"on":""}" onclick="S.pay='promptpay';shop()">📱 PromptPay (สแกน QR)</div><div class="opt ${S.pay==="cash"?"on":""}" onclick="S.pay='cash';shop()">💵 จ่ายเงินสดที่หน้าร้าน</div>
+    ${S.pay==="promptpay"?'<canvas class="qr" id="qr" width="170" height="170"></canvas><div class="c mut">QR ตัวอย่าง ต้องเชื่อมบัญชีรับเงินจริงก่อนใช้งาน</div>':""}`;
+    b=`<button class="btn g" onclick="go(1)">กลับ</button><button class="btn" id="cf" onclick="confirmPay()">${S.pay==="promptpay"?"ฉันชำระแล้ว":"ยืนยันการสั่ง"}</button>`;
+  }else{
+    const me=board.find(x=>x.id===myId);
+    if(!me){h+=bl?'<div class="card b c" style="margin-top:20px"><b>ไม่พบออเดอร์ของคุณในคิววันนี้</b><div class="mut">ออเดอร์อาจถูกลบหรือเป็นของวันก่อน</div></div>':'<div class="c mut" style="margin-top:30px">กำลังโหลดคิว…</div>'}
+    else{
+      const ahead=board.filter(x=>x.no<me.no&&x.status!=="done"&&x.status!=="cancelled").length,done=me.status==="done",cx=me.status==="cancelled";
+      const stx=cx?"❌ ออเดอร์ถูกยกเลิก":done?"✅ อาหารพร้อมรับแล้ว":me.status==="making"?"👨‍🍳 กำลังทำ":"⏳ รอคิว";
+      h+=`<h2 class="c">4. สถานะคิวของคุณ</h2><div class="card b"><div class="c mut">หมายเลขคิว</div><div class="big">A${String(me.no).padStart(3,"0")}</div><div class="c"><span class="pill">${stx}</span></div>
+      <div class="prog"><i style="width:${done?100:me.status==="making"?70:Math.max(8,100/(ahead+2))}%"></i></div>
+      <div class="row"><span>คิวก่อนหน้า</span><b>${done||cx?"-":ahead+" คิว"}</b></div><div class="row"><span>เวลารอโดยประมาณ</span><b>${cx?"-":done?"ถึงคิวแล้ว":"~"+(ahead+1)*MIN+" นาที"}</b></div></div>${done?'<div class="warn" style="background:#d9f5e3;color:#14532d">🔔 อาหารพร้อมแล้ว รับที่หน้าร้านได้เลย!</div>':""}<div class="card b"><b>รายการที่สั่ง</b>${(me.items||[]).map(i=>`<div class="row"><span>${esc(i.n)} × ${i.q}</span><span>${fmt(i.p*i.q)}</span></div>`).join("")}<div class="row" style="border-top:1px solid var(--bd)"><b>รวม</b><b>${fmt(me.total||0)}</b></div></div>
+      <div class="c mut">${me.paid?"ชำระเงินแล้ว":"ชำระเงินสดที่หน้าร้าน"} • ข้อมูลอัปเดตอัตโนมัติ</div>`;
+    }
+    b=`<button class="btn g" style="flex:1" onclick="reset()">สั่งรายการใหม่</button>`;
+  }
+  $("app").innerHTML=h;$("bar").innerHTML=b;if(S.step===2&&S.pay==="promptpay")qr();
+}
+function chg(id,d){S.started=1;S.cart[id]=Math.max(0,(S.cart[id]||0)+d);$("q"+id).textContent=S.cart[id];$("tot").textContent=fmt(total());$("next").disabled=!count()}
+function go(n){if(S.step===1){S.name=$("name").value;S.phone=$("phone").value;S.note=$("note").value}S.step=n;shop()}
+function toPay(){const n=$("name").value.trim(),p=$("phone").value.trim();if(!n)return alert("กรุณากรอกชื่อ");if(!/^0\d{8,9}$/.test(p))return alert("กรุณากรอกเบอร์โทรให้ถูกต้อง");S.name=n;S.phone=p;S.note=$("note").value;S.step=2;shop()}
+async function confirmPay(){
+  if(!db)return alert("ระบบฐานข้อมูลยังไม่พร้อม");
+  $("cf").disabled=true;
+  try{
+    const snap=await db.collection("board").where("date","==",today()).get();
+    const no=Math.max(0,...snap.docs.map(d=>d.data().no||0))+1,id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    const items=M.filter(m=>S.cart[m.id]).map(m=>({id:m.id,n:m.n,q:S.cart[m.id],p:m.p}));
+    const paid=S.pay==="promptpay",ts=Date.now();
+    await db.collection("orders").doc(id).set({id,date:today(),ts,no,name:S.name,phone:S.phone,note:S.note,items,total:total(),pay:S.pay,paid,status:"waiting"});
+    await db.collection("board").doc(id).set({id,date:today(),no,name:S.name.slice(0,1)+"***",status:"waiting",paid,items,total:total(),pay:S.pay,upd:ts});
+    myId=id;try{localStorage.setItem("bz_my",id)}catch(e){}
+    S.step=3;shop();
+  }catch(e){alert("สั่งไม่สำเร็จ ลองใหม่อีกครั้ง");$("cf").disabled=false}
+}
+function reset(){S={step:0,cart:{},name:"",phone:"",note:"",pay:"promptpay",started:1};myId=null;try{localStorage.removeItem("bz_my")}catch(e){}shop()}
+function qr(){const c=$("qr"),x=c.getContext("2d"),n=25,s=170/n;x.fillStyle="#fff";x.fillRect(0,0,170,170);x.fillStyle="#111";let q=total()*7+13;const r=()=>(q=(q*9301+49297)%233280)/233280;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(!((i<7&&j<7)||(i<7&&j>=n-7)||(i>=n-7&&j<7))&&r()>.5)x.fillRect(i*s,j*s,s,s)}
+ [[0,0],[n-7,0],[0,n-7]].forEach(([a,b])=>{x.fillStyle="#111";x.fillRect(a*s,b*s,7*s,7*s);x.fillStyle="#fff";x.fillRect((a+1)*s,(b+1)*s,5*s,5*s);x.fillStyle="#111";x.fillRect((a+2)*s,(b+2)*s,3*s,3*s)})}
+
+/* ---------- แดชบอร์ดผู้ขาย ---------- */
+function inRange(date){const t=today();if(range==="today")return date===t;if(range==="7d"){const d=new Date();d.setDate(d.getDate()-6);return date>=d.toLocaleDateString("sv-SE")}return true}
+function dash(){
+  $("steps")&&0;
+  const os=orders.filter(o=>o.paid&&o.status!=="cancelled"&&inRange(o.date)),ex=exps.filter(e=>inRange(e.date));
+  const rev=os.reduce((t,o)=>t+o.total,0),cogs=os.reduce((t,o)=>t+o.items.reduce((s,i)=>s+i.q*(C[i.id]??0),0),0),oth=ex.reduce((t,e)=>t+e.amount,0),gp=rev-cogs,np=gp-oth;
+  const by={};os.forEach(o=>o.items.forEach(i=>{const r=by[i.id]=by[i.id]||{n:i.n,q:0,rev:0,pf:0};r.q+=i.q;r.rev+=i.q*i.p;r.pf+=i.q*(i.p-(C[i.id]??0))}));
+  const days=[];for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);days.push(d.toLocaleDateString("sv-SE"))}
+  const dp=days.map(d=>{const oo=orders.filter(o=>o.paid&&o.status!=="cancelled"&&o.date===d);return{d,v:oo.reduce((t,o)=>t+o.total-o.items.reduce((s,i)=>s+i.q*(C[i.id]??0),0),0)-exps.filter(e=>e.date===d).reduce((t,e)=>t+e.amount,0),r:oo.reduce((t,o)=>t+o.total,0)}});
+  const mx=Math.max(1,...dp.map(x=>x.r));
+  const q=orders.filter(o=>o.date===today()).sort((a,b)=>a.no-b.no);
+  const cl=v=>v>=0?"pos":"neg";
+  $("app").innerHTML=`<h2>📊 แดชบอร์ดผู้ขาย</h2>
+  <div class="seg">${[["today","วันนี้"],["7d","7 วัน"],["all","ทั้งหมด"]].map(([k,l])=>`<button class="${range===k?"on":""}" onclick="range='${k}';dash()">${l}</button>`).join("")}</div>
+  <div class="kpi"><div><span class="mut">รายได้</span><b>${fmt(rev)}</b></div><div><span class="mut">ต้นทุนสินค้า</span><b>${fmt(cogs)}</b></div>
+  <div><span class="mut">กำไรขั้นต้น</span><b class="${cl(gp)}">${fmt(gp)}</b></div><div><span class="mut">ค่าใช้จ่ายอื่น</span><b>${fmt(oth)}</b></div>
+  <div><span class="mut">กำไรสุทธิ</span><b class="${cl(np)}">${fmt(np)}</b></div><div><span class="mut">ออเดอร์ / มาร์จิ้น</span><b>${os.length} / ${rev?Math.round(np/rev*100):0}%</b></div></div>
+  <h2>รายได้ 7 วันล่าสุด</h2><div class="card b"><div class="chart">${dp.map(x=>`<div><span>${Math.round(x.r)}</span><i style="height:${x.r/mx*80}%"></i><span>${x.d.slice(8)}</span></div>`).join("")}</div><div class="mut c">กำไรสุทธิแต่ละวัน: ${dp.map(x=>`<span class="${cl(x.v)}">${Math.round(x.v)}</span>`).join(" • ")}</div></div>
+  <h2>ยอดขายรายเมนู</h2><div class="card b sc"><table><tr><th>เมนู</th><th>ชิ้น</th><th>ยอดขาย</th><th>กำไร</th></tr>${Object.values(by).sort((a,b)=>b.q-a.q).map(r=>`<tr><td>${esc(r.n)}</td><td>${r.q}</td><td>${fmt(r.rev)}</td><td class="${cl(r.pf)}">${fmt(r.pf)}</td></tr>`).join("")||'<tr><td colspan=4 class="mut">ยังไม่มีข้อมูล</td></tr>'}</table></div>
+  <h2>ออเดอร์วันนี้ (${q.length})</h2>${q.map(o=>editing===o.id?editForm(o):`<div class="card b"><div class="row"><b>A${String(o.no).padStart(3,"0")} ${esc(o.name)}</b><span>${fmt(o.total)}</span></div><div class="mut">${o.items.map(i=>esc(i.n)+" ×"+i.q).join(", ")}${o.note?" • "+esc(o.note):""}<br>โทร ${esc(o.phone)} • ${o.pay==="cash"?"เงินสด":"PromptPay"} • ${o.paid?"✅ จ่ายแล้ว":"❌ ยังไม่จ่าย"}</div>
+  <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${o.paid?"":`<button class="btn s" onclick="upd('${o.id}',{paid:true})">รับเงินแล้ว</button>`}${["waiting","making","done","cancelled"].map((s,i)=>`<button class="btn s ${o.status===s?"":"g"}" onclick="upd('${o.id}',{status:'${s}'})">${["รอคิว","กำลังทำ","เสร็จ","ยกเลิก"][i]}</button>`).join("")}<button class="btn s g" onclick="editing='${o.id}';dash()">✏️ แก้ไข</button></div></div>`).join("")||'<div class="mut">ยังไม่มีออเดอร์</div>'}
+  <h2>ตั้งราคา / ต้นทุนต่อชิ้น</h2><div class="card b">${M.map(m=>`<div class="row" style="align-items:center"><span style="flex:1">${m.e} ${esc(m.n)}</span><input style="width:70px;margin:2px" id="p_${m.id}" type="number" value="${m.p}"><input style="width:70px;margin:2px" id="c_${m.id}" type="number" value="${C[m.id]??0}"></div>`).join("")}<div class="mut">ช่องซ้าย = ราคาขาย ช่องขวา = ต้นทุน</div><div class="row"><label>นาทีต่อคิว</label><input style="width:70px" id="minq" type="number" value="${MIN}"></div><button class="btn" style="width:100%" onclick="saveMenu()">บันทึกราคา/ต้นทุน</button></div>
+  <h2>บันทึกค่าใช้จ่ายอื่น (ค่าเช่า ค่าแก๊ส ฯลฯ)</h2><div class="card b"><input id="el" placeholder="รายการ"><input id="ea" type="number" placeholder="จำนวนเงิน"><button class="btn" style="width:100%" onclick="addExp()">เพิ่มค่าใช้จ่าย</button>
+  ${ex.map(e=>`<div class="row"><span>${e.date.slice(5)} ${esc(e.label)}</span><span>${fmt(e.amount)} <a href="#seller" onclick="delExp('${e.id}')">🗑</a></span></div>`).join("")}</div>`;
+}
+const upd=(id,p)=>Promise.all([db.collection("orders").doc(id).update(p),db.collection("board").doc(id).update(p)]).catch(()=>alert("บันทึกไม่สำเร็จ"));
+async function saveMenu(){
+  const items=M.map(m=>({...m,p:+$("p_"+m.id).value||0})),costs={};M.forEach(m=>costs[m.id]=+$("c_"+m.id).value||0);
+  try{await db.collection("menu").doc("main").set({items,minPerQ:+$("minq").value||4});await db.collection("costs").doc("main").set(costs);alert("บันทึกแล้ว")}catch(e){alert("บันทึกไม่สำเร็จ")}
+}
+async function addExp(){const l=$("el").value.trim(),a=+$("ea").value;if(!l||!a)return alert("กรอกรายการและจำนวนเงิน");
+  await db.collection("expenses").doc(Date.now().toString(36)).set({date:today(),label:l,amount:a});$("el").value="";$("ea").value=""}
+const delExp=id=>db.collection("expenses").doc(id).delete();
+function editForm(o){const qs=Object.fromEntries(o.items.map(i=>[i.id,i.q]));
+ return `<div class="card b"><b>แก้ไข A${String(o.no).padStart(3,"0")}</b><label>ชื่อ</label><input id="e_n" value="${esc(o.name)}"><label>เบอร์โทร</label><input id="e_p" value="${esc(o.phone)}"><label>หมายเหตุ</label><input id="e_o" value="${esc(o.note)}">
+ ${M.map(m=>`<div class="row" style="align-items:center"><span style="flex:1">${m.e} ${esc(m.n)} (${fmt(m.p)})</span><input style="width:64px;margin:2px" type="number" min="0" id="e_q_${m.id}" value="${qs[m.id]||0}"></div>`).join("")}
+ <label>การชำระเงิน</label><select id="e_pay"><option value="promptpay" ${o.pay==="promptpay"?"selected":""}>PromptPay</option><option value="cash" ${o.pay==="cash"?"selected":""}>เงินสด</option></select><select id="e_paid"><option value="1" ${o.paid?"selected":""}>จ่ายแล้ว</option><option value="0" ${o.paid?"":"selected"}>ยังไม่จ่าย</option></select>
+ <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn s" onclick="saveEdit('${o.id}')">บันทึก</button><button class="btn s g" onclick="editing=null;delAsk=null;dash()">ปิด</button><button class="btn s g" onclick="delOrder('${o.id}')">${delAsk===o.id?"⚠️ กดอีกครั้งเพื่อยืนยันลบ":"🗑 ลบออเดอร์"}</button></div></div>`}
+async function saveEdit(id){const o=orders.find(x=>x.id===id);if(!o)return;const old=Object.fromEntries(o.items.map(i=>[i.id,i]));
+ const items=M.map(m=>({id:m.id,n:old[m.id]?old[m.id].n:m.n,q:Math.max(0,parseInt($("e_q_"+m.id).value)||0),p:old[m.id]?old[m.id].p:m.p})).filter(i=>i.q>0).concat(o.items.filter(i=>!M.some(m=>m.id===i.id)));
+ if(!items.length)return alert("ต้องมีอย่างน้อย 1 รายการ หากไม่ต้องการออเดอร์นี้ ให้กดยกเลิกหรือลบ");
+ const name=$("e_n").value.trim()||o.name,total=items.reduce((t,i)=>t+i.q*i.p,0),paid=$("e_paid").value==="1",pay=$("e_pay").value,u=Date.now();
+ try{await db.collection("orders").doc(id).update({name,phone:$("e_p").value.trim(),note:$("e_o").value.trim(),items,total,pay,paid,upd:u});
+  await db.collection("board").doc(id).update({name:name.slice(0,1)+"***",items,total,pay,paid,upd:u});editing=null;dash()}catch(e){alert("บันทึกไม่สำเร็จ")}}
+async function delOrder(id){if(delAsk!==id){delAsk=id;dash();return}delAsk=null;
+ try{await db.collection("orders").doc(id).delete();await db.collection("board").doc(id).delete();editing=null;dash()}catch(e){alert("ลบไม่สำเร็จ")}}
+</script></body></html>
